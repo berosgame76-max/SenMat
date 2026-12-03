@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sen Mat? — Matematiğini kendin uydur</title>
+  <style>
+    :root {
+      --ink: #20233a;
+      --muted: #73768b;
+      --paper: #fffdf8;
+      --purple: #7657e8;
+      --pink: #ff7e9d;
+      --yellow: #ffd76b;
+      --line: #eceaf2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 90% 4%, #f2eaff 0, transparent 25rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    header, main, footer {
+      width: min(1080px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 0;
+    }
+
+    .logo {
+      color: var(--ink);
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--purple); }
+
+    .top-note {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero {
+      padding: 58px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #f0ebff;
+      color: #6045ca;
+      font-size: .84rem;
+      font-weight: 750;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 20px auto 14px;
+      font-size: clamp(2.7rem, 8vw, 5.3rem);
+      line-height: .98;
+      letter-spacing: -5px;
+    }
+
+    h1 span { color: var(--purple); }
+
+    .hero p {
+      max-width: 570px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 25px;
+      align-items: start;
+      padding: 24px 0 60px;
+    }
+
+    .panel, .idea-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 35px #2920440a;
+    }
+
+    .panel { padding: 25px; }
+
+    h2 {
+      margin: 0 0 7px;
+      font-size: 1.4rem;
+      letter-spacing: -.5px;
+    }
+
+    .subtext {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #e4e1ec;
+      border-radius: 11px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px #7657e81c;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 17px;
+      color: white;
+      background: var(--purple);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #6243d5;
+    }
+
+    .submit { width: 100%; margin-top: 20px; }
+
+    .ideas-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin: 3px 0 16px;
+    }
+
+    .ideas-heading h2 { margin: 0; }
+
+    .search {
+      max-width: 205px;
+      padding: 10px 12px;
+    }
+
+    #ideas { display: grid; gap: 14px; }
+
+    .idea-card {
+      padding: 20px;
+      box-shadow: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .idea-card h3 {
+      margin: 0;
+      font-size: 1.17rem;
+      letter-spacing: -.3px;
+    }
+
+    .tag {
+      display: inline-block;
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #5940bf;
+      background: #f0ebff;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .idea-card p {
+      margin: 12px 0;
+      color: #55586d;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .rule, .example {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #f8f7fb;
+      font-size: .88rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .example {
+      margin-top: 8px;
+      background: #fff8df;
+    }
+
+    .byline {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .empty {
+      padding: 30px 18px;
+      border: 1px dashed #d9d5e4;
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 20px 0 35px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      h1 { letter-spacing: -3px; }
+      .top-note { display: none; }
+    }
+
+    @media (max-width: 430px) {
+      .ideas-heading { align-items: stretch; flex-direction: column; }
+      .search { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#" aria-label="Sen Mat ana sayfa">Sen <span>Mat?</span></a>
+    <div class="top-note">Matematiğin sınırlarını biraz esnet.</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Burası senin matematik laboratuvarın ✨</span>
+      <h1>Matematiği biraz da <span>sen uydur.</span></h1>
+      <p>
+        Yeni bir konu, işlem ya da kural düşün. Nasıl çalıştığını anlat
+        ve başkalarının fikirlerine göz at.
+      </p>
+    </section>
+
+    <section class="layout">
+      <form class="panel" id="idea-form">
+        <h2>Fikrini paylaş</h2>
+        <p class="subtext">Kendi matematik konunu oluştur. Kurallarını ve bir örneğini eklemeyi unutma.</p>
+
+        <label for="title">Konunun adı *</label>
+        <input id="title" name="title" maxlength="60" placeholder="Örn. Sıfır Kapısı" required>
+
+        <label for="category">Kategori</label>
+        <select id="category" name="category">
+          <option>Sayılar</option>
+          <option>Geometri</option>
+          <option>Yeni işlemler</option>
+          <option>Olasılık</option>
+          <option>Başka bir şey</option>
+        </select>
+
+        <label for="description">Bu konu ne hakkında? *</label>
+        <textarea id="description" name="description" maxlength="500" placeholder="Fikrini kendi kelimelerinle anlat..." required></textarea>
+
+        <label for="rules">Kuralı veya kuralları *</label>
+        <textarea id="rules" name="rules" maxlength="350" placeholder="Örn. Bu sistemde a ÷₀ 0 = Ωₐ olarak tanımlanır." required></textarea>
+
+        <label for="example">Bir örnek</label>
+        <input id="example" name="example" maxlength="180" placeholder="Örn. 5 ÷₀ 0 = Ω₅">
+
+        <label for="author">Adın (isteğe bağlı)</label>
+        <input id="author" name="author" maxlength="40" placeholder="İsmini yaz veya boş bırak">
+
+        <button class="submit" type="submit">Fikrimi ekle ✨</button>
+      </form>
+
+      <section aria-labelledby="ideas-title">
+        <div class="ideas-heading">
+          <div>
+            <h2 id="ideas-title">Fikirler</h2>
+            <p class="subtext" style="margin:5px 0 0">Topluluktan matematik fikirleri</p>
+          </div>
+          <input class="search" id="search" type="search" placeholder="Fikirlerde ara…" aria-label="Fikirlerde ara">
+        </div>
+        <div id="ideas" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    Sen Mat? — Yaratıcı fikirler serbest, ama kurallarını açıklamayı unutma 🙂
+  </footer>
+
+  <script>
+    const storageKey = "sen-mat-ideas-v1";
+
+    const starterIdeas = [
+      {
+        title: "Sıfır Kapısı",
+        category: "Yeni işlemler",
+        description: "Sıfıra bölmeyi, sonucu özel bir sembolle gösteren farklı bir matematik sistemi.",
+        rules: "Bu sistemde sıfıra bölme normal sayı vermez; sonuç Ω sembolüyle gösterilir.",
+        example: "5 ÷₀ 0 = Ω₅",
+        author: "Sen Mat? ekibi"
+      },
+      {
+        title: "Renkli Sayılar",
+        category: "Sayılar",
+        description: "Her sayının bir de rengi olduğunu varsayan hayali bir sayı sistemi.",
+        rules: "Toplama yapılırken sayılar toplanır, renkler ise sıradaki renge dönüşür.",
+        example: "3-mavi + 2-mavi = 5-sarı",
+        author: "Sen Mat? ekibi"
+      }
+    ];
+
+    let ideas;
+    try {
+      ideas = JSON.parse(localStorage.getItem(storageKey)) || starterIdeas;
+    } catch {
+      ideas = starterIdeas;
+    }
+
+    const list = document.querySelector("#ideas");
+    const search = document.querySelector("#search");
+    const form = document.querySelector("#idea-form");
+
+    function makeText(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function renderIdeas() {
+      const query = search.value.trim().toLocaleLowerCase("tr");
+      const filtered = ideas.filter(idea =>
+        [idea.title, idea.category, idea.description, idea.rules, idea.author]
+          .join(" ")
+          .toLocaleLowerCase("tr")
+          .includes(query)
+      );
+
+      list.replaceChildren();
+
+      if (filtered.length === 0) {
+        list.append(makeText("div", "empty", "Henüz eşleşen bir fikir yok. İlk fikri sen ekle!"));
+        return;
+      }
+
+      filtered.forEach(idea => {
+        const card = document.createElement("article");
+        card.className = "idea-card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        top.append(makeText("h3", "", idea.title), makeText("span", "tag", idea.category));
+
+        card.append(top);
+        card.append(makeText("p", "", idea.description));
+        card.append(makeText("div", "rule", "📐 Kural: " + idea.rules));
+
+        if (idea.example) {
+          card.append(makeText("div", "example", "💡 Örnek: " + idea.example));
+        }
+
+        card.append(makeText("div", "byline", "Fikrin sahibi: " + (idea.author || "Anonim")));
+        list.append(card);
+      });
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const idea = {
+        title: data.get("title").trim(),
+        category: data.get("category"),
+        description: data.get("description").trim(),
+        rules: data.get("rules").trim(),
+        example: data.get("example").trim(),
+        author: data.get("author").trim() || "Anonim"
+      };
+
+      ideas.unshift(idea);
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(ideas));
+      } catch {
+        alert("Fikir eklendi ama tarayıcıya kaydedilemedi.");
+      }
+
+      form.reset();
+      renderIdeas();
+    });
+
+    search.addEventListener("input", renderIdeas);
+    renderIdeas();
+  </script>
+</body>
+</html>
